@@ -5,3 +5,4 @@ All notable changes to **TestPlatform (Altiora Math)** are documented in this fi
 ## [1.0.0] - Project Milestones
 
 - Initialized Next.js 14 App Router with strict TypeScript configuration.
+- Added OLED black dark mode (`#000000`) and clean light mode theme system.
