@@ -6,3 +6,4 @@ All notable changes to **TestPlatform (Altiora Math)** are documented in this fi
 
 - Initialized Next.js 14 App Router with strict TypeScript configuration.
 - Added OLED black dark mode (`#000000`) and clean light mode theme system.
+- Centralized Uzbek (Latin) UI dictionary in `src/lib/i18n.ts`.
