@@ -8,3 +8,4 @@ All notable changes to **TestPlatform (Altiora Math)** are documented in this fi
 - Added OLED black dark mode (`#000000`) and clean light mode theme system.
 - Centralized Uzbek (Latin) UI dictionary in `src/lib/i18n.ts`.
 - Designed Supabase PostgreSQL schema with Row Level Security policies.
+- Implemented protected teacher routes via Next.js middleware and Supabase SSR.
