@@ -17,3 +17,12 @@ export function formatDurationUz(seconds: number): string {
   const secs = safe % 60;
   return `${mins} daq ${secs} son`;
 }
+
+/**
+ * Safely computes a rounded percentage between 0 and 100.
+ */
+export function calculatePercentage(score: number, maxScore: number): number {
+  if (!maxScore || maxScore <= 0) return 0;
+  const raw = Math.round((score / maxScore) * 100);
+  return Math.min(100, Math.max(0, raw));
+}
