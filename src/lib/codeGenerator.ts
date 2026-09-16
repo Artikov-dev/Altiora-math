@@ -8,3 +8,7 @@ export function generateTestCode(length = 6): string {
   }
   return result;
 }
+
+export function sanitizeTestCode(raw: string): string {
+  return raw.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+}
