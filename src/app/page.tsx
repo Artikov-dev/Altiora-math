@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { t } from '@/lib/i18n';
+import { sanitizeTestCode } from '@/lib/codeGenerator';
 import { GraduationCap, ArrowRight, ShieldCheck, Zap, BookOpen } from 'lucide-react';
 
 export default function HomePage() {
@@ -13,8 +14,9 @@ export default function HomePage() {
 
   const handleEnterTest = (e: React.FormEvent) => {
     e.preventDefault();
-    if (code.trim()) {
-      router.push(`/t/${code.trim().toUpperCase()}`);
+    const cleaned = sanitizeTestCode(code);
+    if (cleaned) {
+      router.push(`/t/${cleaned}`);
     }
   };
 
