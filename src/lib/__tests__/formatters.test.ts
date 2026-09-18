@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { formatDuration, formatDurationUz, calculatePercentage } from '../formatters';
+import { formatDuration, formatDurationUz, calculatePercentage, formatFileSize } from '../formatters';
 
 describe('formatters', () => {
   describe('formatDuration', () => {
@@ -24,6 +24,14 @@ describe('formatters', () => {
       expect(calculatePercentage(0, 0)).toBe(0);
       expect(calculatePercentage(12, 10)).toBe(100);
       expect(calculatePercentage(-2, 10)).toBe(0);
+    });
+  });
+
+  describe('formatFileSize', () => {
+    it('formats bytes, kilobytes, and megabytes', () => {
+      expect(formatFileSize(500)).toBe('500 B');
+      expect(formatFileSize(2048)).toBe('2.0 KB');
+      expect(formatFileSize(1.5 * 1024 * 1024)).toBe('1.5 MB');
     });
   });
 });

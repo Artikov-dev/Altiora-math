@@ -26,3 +26,13 @@ export function calculatePercentage(score: number, maxScore: number): number {
   const raw = Math.round((score / maxScore) * 100);
   return Math.min(100, Math.max(0, raw));
 }
+
+/**
+ * Formats byte count into a human-readable size string (B, KB, MB).
+ */
+export function formatFileSize(bytes: number): string {
+  const safe = Math.max(0, bytes);
+  if (safe < 1024) return `${safe} B`;
+  if (safe < 1024 * 1024) return `${(safe / 1024).toFixed(1)} KB`;
+  return `${(safe / (1024 * 1024)).toFixed(1)} MB`;
+}
