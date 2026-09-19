@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getAdminClient } from '@/lib/supabaseAdmin';
-import { liveHeartbeats, pendingWarnings } from '@/lib/liveProctoringState';
+import { liveHeartbeats, pendingWarnings, pruneStaleHeartbeats } from '@/lib/liveProctoringState';
 
 export async function POST(request: Request) {
   try {
@@ -37,12 +37,13 @@ export async function POST(request: Request) {
       return NextResponse.json({ is_active: false, time_up: true });
     }
 
-    // Update real-time heartbeat in live state
+    // Update real-time heartbeat in live state and prune stale entries
     liveHeartbeats.set(attempt_id, {
       lastPing: Date.now(),
       currentQuestionIndex: typeof current_question_index === 'number' ? current_question_index : undefined,
       isAway: false,
     });
+    pruneStaleHeartbeats();
 
     // Check for pending warning from teacher
     let warningMessage: string | null = null;
