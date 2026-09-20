@@ -36,6 +36,11 @@ describe('answerChecker', () => {
       expect(parseNumericValue('salom')).toBeNull();
       expect(parseNumericValue('')).toBeNull();
     });
+
+    it('handles division by zero and spaces in fractions safely', () => {
+      expect(parseNumericValue('5/0')).toBeNull();
+      expect(parseNumericValue(' 3 / 4 ')).toBe(0.75);
+    });
   });
 
   describe('checkAnswer', () => {
