@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { generateTestCode, sanitizeTestCode } from '../codeGenerator';
+import { generateTestCode, sanitizeTestCode, isValidTestCode } from '../codeGenerator';
 
 describe('generateTestCode', () => {
   it('generates a 6-character code by default', () => {
@@ -25,5 +25,11 @@ describe('generateTestCode', () => {
   it('sanitizes user-entered test codes by trimming and uppercasing', () => {
     expect(sanitizeTestCode(' mth-101 ')).toBe('MTH101');
     expect(sanitizeTestCode('ab 23!')).toBe('AB23');
+  });
+
+  it('validates test code length bounds', () => {
+    expect(isValidTestCode('MTH101')).toBe(true);
+    expect(isValidTestCode('AB')).toBe(false);
+    expect(isValidTestCode('ABCDEFGHIJKLM')).toBe(false);
   });
 });

@@ -12,3 +12,8 @@ export function generateTestCode(length = 6): string {
 export function sanitizeTestCode(raw: string): string {
   return raw.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
 }
+
+export function isValidTestCode(code: string): boolean {
+  const cleaned = sanitizeTestCode(code);
+  return cleaned.length >= 4 && cleaned.length <= 12;
+}
