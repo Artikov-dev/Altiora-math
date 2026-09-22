@@ -36,3 +36,13 @@ export function formatFileSize(bytes: number): string {
   if (safe < 1024 * 1024) return `${(safe / 1024).toFixed(1)} KB`;
   return `${(safe / (1024 * 1024)).toFixed(1)} MB`;
 }
+
+/**
+ * Returns an Uzbek grading label based on percentage score.
+ */
+export function getGradeLabel(percentage: number): string {
+  if (percentage >= 86) return "A'lo";
+  if (percentage >= 71) return 'Yaxshi';
+  if (percentage >= 56) return 'Qoniqarli';
+  return 'Qoniqarsiz';
+}

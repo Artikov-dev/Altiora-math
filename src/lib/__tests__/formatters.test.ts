@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { formatDuration, formatDurationUz, calculatePercentage, formatFileSize } from '../formatters';
+import { formatDuration, formatDurationUz, calculatePercentage, formatFileSize, getGradeLabel } from '../formatters';
 
 describe('formatters', () => {
   describe('formatDuration', () => {
@@ -32,6 +32,15 @@ describe('formatters', () => {
       expect(formatFileSize(500)).toBe('500 B');
       expect(formatFileSize(2048)).toBe('2.0 KB');
       expect(formatFileSize(1.5 * 1024 * 1024)).toBe('1.5 MB');
+    });
+  });
+
+  describe('getGradeLabel', () => {
+    it('returns Uzbek grade labels for score thresholds', () => {
+      expect(getGradeLabel(95)).toBe("A'lo");
+      expect(getGradeLabel(75)).toBe('Yaxshi');
+      expect(getGradeLabel(60)).toBe('Qoniqarli');
+      expect(getGradeLabel(40)).toBe('Qoniqarsiz');
     });
   });
 });
