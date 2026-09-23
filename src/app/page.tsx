@@ -69,6 +69,10 @@ export default function HomePage() {
                 value={code}
                 onChange={(e) => setCode(e.target.value)}
                 placeholder="Test kodini kiriting (masalan: MTH101)"
+                aria-label="Test kodi"
+                autoComplete="off"
+                spellCheck={false}
+                maxLength={12}
                 className="flex-1 touch-target px-4 rounded-xl border border-border bg-background focus:outline-none focus:ring-2 focus:ring-accent text-foreground uppercase tracking-widest text-center sm:text-left"
               />
               <button
