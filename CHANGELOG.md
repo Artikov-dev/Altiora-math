@@ -10,3 +10,4 @@ All notable changes to **TestPlatform (Altiora Math)** are documented in this fi
 - Designed Supabase PostgreSQL schema with Row Level Security policies.
 - Implemented protected teacher routes via Next.js middleware and Supabase SSR.
 - Added KaTeX inline and display math rendering via `MathRenderer`.
+- Built mobile-friendly `MathKeyboard` helper for algebraic and numeric symbols.
