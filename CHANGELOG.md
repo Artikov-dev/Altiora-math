@@ -11,3 +11,4 @@ All notable changes to **TestPlatform (Altiora Math)** are documented in this fi
 - Implemented protected teacher routes via Next.js middleware and Supabase SSR.
 - Added KaTeX inline and display math rendering via `MathRenderer`.
 - Built mobile-friendly `MathKeyboard` helper for algebraic and numeric symbols.
+- Built teacher `TestEditor` supporting multiple choice, open auto, and open manual questions.
