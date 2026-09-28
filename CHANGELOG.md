@@ -13,3 +13,4 @@ All notable changes to **TestPlatform (Altiora Math)** are documented in this fi
 - Built mobile-friendly `MathKeyboard` helper for algebraic and numeric symbols.
 - Built teacher `TestEditor` supporting multiple choice, open auto, and open manual questions.
 - Added Zod validation schemas for test creation and question updates.
+- Implemented Mulberry32 PRNG and Fisher-Yates deterministic seeded shuffling.
