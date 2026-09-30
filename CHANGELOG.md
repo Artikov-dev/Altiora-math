@@ -15,3 +15,4 @@ All notable changes to **TestPlatform (Altiora Math)** are documented in this fi
 - Added Zod validation schemas for test creation and question updates.
 - Implemented Mulberry32 PRNG and Fisher-Yates deterministic seeded shuffling.
 - Added mathematical answer normalizer supporting fractions, comma decimals, and tolerances.
+- Enforced server-authoritative countdown deadlines and debounced autosave.
