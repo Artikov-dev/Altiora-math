@@ -16,3 +16,4 @@ All notable changes to **TestPlatform (Altiora Math)** are documented in this fi
 - Implemented Mulberry32 PRNG and Fisher-Yates deterministic seeded shuffling.
 - Added mathematical answer normalizer supporting fractions, comma decimals, and tolerances.
 - Enforced server-authoritative countdown deadlines and debounced autosave.
+- Implemented `useExamGuard` for visibility, blur, and duration-away tracking.
