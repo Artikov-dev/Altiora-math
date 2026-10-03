@@ -17,3 +17,4 @@ All notable changes to **TestPlatform (Altiora Math)** are documented in this fi
 - Added mathematical answer normalizer supporting fractions, comma decimals, and tolerances.
 - Enforced server-authoritative countdown deadlines and debounced autosave.
 - Implemented `useExamGuard` for visibility, blur, and duration-away tracking.
+- Added fullscreen blocking overlay and `BroadcastChannel` multi-tab detection.
