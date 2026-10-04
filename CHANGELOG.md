@@ -18,3 +18,4 @@ All notable changes to **TestPlatform (Altiora Math)** are documented in this fi
 - Enforced server-authoritative countdown deadlines and debounced autosave.
 - Implemented `useExamGuard` for visibility, blur, and duration-away tracking.
 - Added fullscreen blocking overlay and `BroadcastChannel` multi-tab detection.
+- Blocked copy/cut/paste, context menu, and DevTools shortcuts during active exams.
