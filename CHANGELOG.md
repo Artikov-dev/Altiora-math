@@ -20,3 +20,4 @@ All notable changes to **TestPlatform (Altiora Math)** are documented in this fi
 - Added fullscreen blocking overlay and `BroadcastChannel` multi-tab detection.
 - Blocked copy/cut/paste, context menu, and DevTools shortcuts during active exams.
 - Added teacher results table, student detail view, and manual grading workflow.
+- Added UTF-8 BOM CSV export with spreadsheet formula injection protection.
