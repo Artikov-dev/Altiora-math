@@ -22,3 +22,4 @@ All notable changes to **TestPlatform (Altiora Math)** are documented in this fi
 - Added teacher results table, student detail view, and manual grading workflow.
 - Added UTF-8 BOM CSV export with spreadsheet formula injection protection.
 - Added HTML5 canvas `imageCompressor` to shrink mobile camera photos before upload.
+- Added `visualViewport` auto-scroll and 5-column question grid drawer for large tests.
