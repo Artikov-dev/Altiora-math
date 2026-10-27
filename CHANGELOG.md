@@ -25,3 +25,4 @@ All notable changes to **TestPlatform (Altiora Math)** are documented in this fi
 - Added `visualViewport` auto-scroll and 5-column question grid drawer for large tests.
 - Added real-time KaTeX formula preview beneath student open-answer inputs.
 - Added one-click Active/Inactive test toggle and full test cloning.
+- Added bulk text question import modal and teacher question image uploads.
