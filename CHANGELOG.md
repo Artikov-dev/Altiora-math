@@ -26,3 +26,4 @@ All notable changes to **TestPlatform (Altiora Math)** are documented in this fi
 - Added real-time KaTeX formula preview beneath student open-answer inputs.
 - Added one-click Active/Inactive test toggle and full test cloning.
 - Added bulk text question import modal and teacher question image uploads.
+- Added item difficulty analytics and printable student result certificates.
