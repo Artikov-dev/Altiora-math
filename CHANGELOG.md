@@ -27,3 +27,4 @@ All notable changes to **TestPlatform (Altiora Math)** are documented in this fi
 - Added one-click Active/Inactive test toggle and full test cloning.
 - Added bulk text question import modal and teacher question image uploads.
 - Added item difficulty analytics and printable student result certificates.
+- Built real-time Live Proctoring Room with live warnings and force-submit controls.
