@@ -28,3 +28,4 @@ All notable changes to **TestPlatform (Altiora Math)** are documented in this fi
 - Added bulk text question import modal and teacher question image uploads.
 - Added item difficulty analytics and printable student result certificates.
 - Built real-time Live Proctoring Room with live warnings and force-submit controls.
+- Expanded Vitest unit test suite covering shuffle, answer checker, validation, formatters, and proctoring state.
