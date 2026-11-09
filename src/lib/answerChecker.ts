@@ -4,7 +4,7 @@
 
 export function parseNumericValue(raw: string): number | null {
   if (!raw) return null;
-  const cleaned = raw.trim().replace(',', '.');
+  const cleaned = raw.trim().replace(/[−–—]/g, '-').replace(',', '.');
 
   // Handle fraction format "a/b"
   const fractionMatch = cleaned.match(/^([+-]?\d+(?:\.\d+)?)\s*\/\s*([+-]?\d+(?:\.\d+)?)$/);
@@ -30,6 +30,7 @@ export function normalizeString(text: string): string {
   return text
     .trim()
     .toLowerCase()
+    .replace(/[−–—]/g, '-')
     .replace(/\s+/g, ' ')
     .replace(/,/g, '.');
 }

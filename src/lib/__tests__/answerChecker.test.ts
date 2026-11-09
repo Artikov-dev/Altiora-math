@@ -10,6 +10,12 @@ describe('answerChecker', () => {
     it('replaces commas with dots', () => {
       expect(normalizeString('3,14')).toBe('3.14');
     });
+
+    it('normalizes unicode minus signs to ASCII hyphen-minus', () => {
+      expect(normalizeString('−5')).toBe('-5');
+      expect(parseNumericValue('−1/2')).toBe(-0.5);
+      expect(checkAnswer('−2,5', ['-2.5'])).toBe(true);
+    });
   });
 
   describe('parseNumericValue', () => {
