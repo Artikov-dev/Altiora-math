@@ -29,8 +29,9 @@ export function AntiCheatModal({
 
   return (
     <div
-      role="dialog"
+      role="alertdialog"
       aria-modal="true"
+      aria-live="assertive"
       aria-labelledby="anticheat-title"
       className="fixed inset-0 z-50 bg-black/85 backdrop-blur-xl flex items-center justify-center p-4 animate-in fade-in duration-200"
     >
