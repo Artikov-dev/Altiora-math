@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { seededShuffle } from '../shuffle';
+import { createPRNG, seededShuffle } from '../shuffle';
 
 describe('seededShuffle', () => {
   const items = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
@@ -27,5 +27,21 @@ describe('seededShuffle', () => {
     const copy = [...original];
     seededShuffle(original, 555);
     expect(original).toEqual(copy);
+  });
+
+  it('handles empty and single-element arrays safely', () => {
+    expect(seededShuffle([], 10)).toEqual([]);
+    expect(seededShuffle(['only'], 10)).toEqual(['only']);
+  });
+
+  it('produces deterministic PRNG values within [0, 1)', () => {
+    const rngA = createPRNG(2026);
+    const rngB = createPRNG(2026);
+    for (let i = 0; i < 20; i++) {
+      const val = rngA();
+      expect(val).toBeGreaterThanOrEqual(0);
+      expect(val).toBeLessThan(1);
+      expect(val).toBe(rngB());
+    }
   });
 });
