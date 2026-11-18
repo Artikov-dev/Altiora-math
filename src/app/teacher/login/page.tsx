@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabaseClient';
 import { t } from '@/lib/i18n';
@@ -22,7 +23,7 @@ export default function TeacherLoginPage() {
     try {
       const supabase = createClient();
       const { data, error: authError } = await supabase.auth.signInWithPassword({
-        email,
+        email: email.trim(),
         password,
       });
 
@@ -47,12 +48,12 @@ export default function TeacherLoginPage() {
     <div className="min-h-screen flex flex-col justify-between p-4 sm:p-6 max-w-md mx-auto">
       {/* Top Header with Brand and ThemeToggle */}
       <header className="flex items-center justify-between py-2 safe-pt">
-        <div className="flex items-center gap-2">
+        <Link href="/" className="flex items-center gap-2 hover:opacity-90 transition-opacity">
           <div className="w-10 h-10 rounded-xl bg-accent/20 border border-accent/40 flex items-center justify-center text-accent">
             <GraduationCap className="w-6 h-6" />
           </div>
           <span className="font-bold text-lg tracking-tight">{t.app.name}</span>
-        </div>
+        </Link>
         <ThemeToggle />
       </header>
 
@@ -85,6 +86,7 @@ export default function TeacherLoginPage() {
                 <input
                   id="email"
                   type="email"
+                  autoComplete="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
@@ -103,6 +105,7 @@ export default function TeacherLoginPage() {
                 <input
                   id="password"
                   type="password"
+                  autoComplete="current-password"
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
