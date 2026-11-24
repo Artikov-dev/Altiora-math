@@ -88,5 +88,6 @@ export function MathRenderer({ content, className = '', inline = false }: MathRe
     });
   }, [content, inline]);
 
-  return <div className={`math-content ${className}`}>{renderedContent}</div>;
+  const Wrapper = inline ? 'span' : 'div';
+  return <Wrapper className={`math-content ${className}`}>{renderedContent}</Wrapper>;
 }
