@@ -60,8 +60,17 @@ export async function GET(
     ];
 
     const escapeCsv = (str: string | number) => {
-      const stringValue = String(str ?? '');
-      if (stringValue.includes(',') || stringValue.includes('"') || stringValue.includes('\n')) {
+      let stringValue = String(str ?? '');
+      // Prevent Excel/CSV formula injection from untrusted student names
+      if (/^[=+\-@\t\r]/.test(stringValue)) {
+        stringValue = `'${stringValue}`;
+      }
+      if (
+        stringValue.includes(',') ||
+        stringValue.includes('"') ||
+        stringValue.includes('\n') ||
+        stringValue.includes('\r')
+      ) {
         return `"${stringValue.replace(/"/g, '""')}"`;
       }
       return stringValue;
