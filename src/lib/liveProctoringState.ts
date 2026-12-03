@@ -19,3 +19,17 @@ export const liveHeartbeats: Map<string, HeartbeatRecord> =
 
 export const pendingWarnings: Map<string, string> =
   globalThis._pendingWarnings || (globalThis._pendingWarnings = new Map());
+
+/**
+ * Removes heartbeat entries older than maxAgeMs to keep memory bounded.
+ */
+export function pruneStaleHeartbeats(maxAgeMs: number = 10 * 60 * 1000, now: number = Date.now()): number {
+  let removed = 0;
+  liveHeartbeats.forEach((record, attemptId) => {
+    if (now - record.lastPing > maxAgeMs) {
+      liveHeartbeats.delete(attemptId);
+      removed++;
+    }
+  });
+  return removed;
+}
