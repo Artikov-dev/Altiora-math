@@ -261,7 +261,9 @@ export default function StudentTakePage() {
 
   // Photo upload for open manual questions
   const handlePhotoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
+    const input = e.target;
+    const file = input.files?.[0];
+    input.value = '';
     const currentQ = questions[currentIndex];
     if (!file || !currentQ || !currentQ.id) return;
 

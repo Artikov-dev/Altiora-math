@@ -8,8 +8,13 @@ export async function compressImage(
   maxDimension: number = 1600,
   quality: number = 0.8
 ): Promise<File> {
-  // If file is not an image or is very small (< 400KB), return as is
-  if (!file.type.startsWith('image/') || file.size <= 400 * 1024) {
+  // If file is not a raster image (e.g. SVG/GIF) or is already small (<= 400KB), return as is
+  if (
+    !file.type.startsWith('image/') ||
+    file.type === 'image/svg+xml' ||
+    file.type === 'image/gif' ||
+    file.size <= 400 * 1024
+  ) {
     return file;
   }
 
@@ -47,12 +52,16 @@ export async function compressImage(
         return;
       }
 
+      // Fill white background so transparent PNG diagrams do not turn black in JPEG
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, width, height);
+
       // Draw resized image
       ctx.drawImage(img, 0, 0, width, height);
 
       canvas.toBlob(
         (blob) => {
-          if (!blob) {
+          if (!blob || blob.size >= file.size) {
             resolve(file);
             return;
           }

@@ -209,7 +209,9 @@ export function TestEditor({ initialData, isEdit = false }: TestEditorProps) {
   };
 
   const handleQuestionImageUpload = async (qIndex: number, e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
+    const input = e.target;
+    const file = input.files?.[0];
+    input.value = '';
     if (!file) return;
     setUploadingQIndex(qIndex);
     try {
