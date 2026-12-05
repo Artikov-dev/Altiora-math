@@ -1,8 +1,10 @@
+const ALLOWED_CHARS = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ'; // Removed confusing 0, O, 1, I
+
 export function generateTestCode(length = 6): string {
-  const chars = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ'; // Removed confusing 0, O, 1, I
+  const safeLength = Math.max(1, Math.floor(length));
   let result = '';
-  for (let i = 0; i < length; i++) {
-    result += chars.charAt(Math.floor(Math.random() * chars.length));
+  for (let i = 0; i < safeLength; i++) {
+    result += ALLOWED_CHARS.charAt(Math.floor(Math.random() * ALLOWED_CHARS.length));
   }
   return result;
 }
