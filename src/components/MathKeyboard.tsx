@@ -42,7 +42,10 @@ export function MathKeyboard({ onInsert, className = '' }: MathKeyboardProps) {
           <button
             key={idx}
             type="button"
+            onMouseDown={(e) => e.preventDefault()}
             onClick={() => onInsert(s.value)}
+            aria-label={`Insert ${s.label}`}
+            title={s.value}
             className="touch-target flex-1 min-w-[38px] h-9 sm:h-10 flex items-center justify-center rounded-xl border border-border/70 bg-background/80 hover:bg-accent/10 hover:border-accent/40 active:scale-95 text-foreground font-mono text-sm font-semibold transition-all select-none"
           >
             {s.label}
